@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #F5F7FA;
+  --surface: #FFFFFF;
+  --surface-elevated: #F5F7FA;
+  --text: #172033;
+  --text-secondary: #687386;
+  --border: #E6EAF0;
+  --primary: #315CF5;
+  --temp: #F28B42;
+  --precip: #3989E8;
+  --wind: #18A999;
+  --humidity: #8871D8;
+}
+
+.dark {
+  --bg: #10141D;
+  --surface: #171D29;
+  --surface-elevated: #1D2635;
+  --text: #F1F5FC;
+  --text-secondary: #9AA8BC;
+  --border: #2A3445;
+}
+
+html { scroll-behavior: smooth; }
+body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+.dark ::-webkit-scrollbar-thumb { background: #2A3445; }
+
+:focus-visible { outline: 2px solid #315CF5; outline-offset: 2px; }

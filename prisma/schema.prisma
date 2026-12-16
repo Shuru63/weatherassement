@@ -1,0 +1,33 @@
+// Weather Intelligence — Prisma Schema (SQLite)
+// Migrated from PostgreSQL/Drizzle. See README "Database Migration" section.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// A user-saved location (custom coordinates / geocoded place).
+/// Migrated from PostgreSQL `saved_locations`:
+///   id         serial PK        -> Int @id @default(autoincrement())
+///   name       varchar(100)     -> String
+///   country    varchar(100) NULL-> String?
+///   latitude   double precision -> Float
+///   longitude  double precision -> Float
+///   timezone   varchar(64)      -> String @default("UTC")
+///   created_at timestamp        -> DateTime @default(now())
+model SavedLocation {
+  id        Int      @id @default(autoincrement())
+  name      String
+  country   String?
+  latitude  Float
+  longitude Float
+  timezone  String   @default("UTC")
+  createdAt DateTime @default(now())
+
+  @@map("saved_locations")
+  @@index([name])
+}
